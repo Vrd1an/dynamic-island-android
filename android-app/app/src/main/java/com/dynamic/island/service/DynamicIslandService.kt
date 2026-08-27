@@ -251,6 +251,39 @@ class DynamicIslandService : Service() {
         }
     }
 
+    private fun checkHitboxAndTriggerNativeIcons(widthPx: Int) {
+        if (currentScenario.type == ScenarioType.IDLE && !isExpanded) {
+            SystemIconController.restoreNativeIcons(this)
+            return
+        }
+
+        val screenWidth = resources.displayMetrics.widthPixels
+        val islandRight = (screenWidth + widthPx) / 2
+        val islandLeft = (screenWidth - widthPx) / 2
+
+        val slotsToHide = mutableListOf<String>()
+
+        // Signal & Wi-Fi threshold (right edge approaching status bar right cluster)
+        if (islandRight >= screenWidth - dpToPx(105)) {
+            slotsToHide.add(SystemIconController.SLOT_WIFI)
+            slotsToHide.add(SystemIconController.SLOT_MOBILE)
+        }
+
+        // Battery threshold
+        if (islandRight >= screenWidth - dpToPx(65) || isExpanded) {
+            slotsToHide.add(SystemIconController.SLOT_BATTERY)
+        }
+
+        // Clock threshold
+        if (islandLeft <= dpToPx(70) || isExpanded) {
+            slotsToHide.add(SystemIconController.SLOT_CLOCK)
+        }
+
+        if (slotsToHide.isNotEmpty()) {
+            SystemIconController.hideNativeIcons(this, slotsToHide)
+        }
+    }
+
     private fun animateIslandDimensions(targetWidth: Int, targetHeight: Int) {
         val pill = dynamicIslandPill ?: return
 
@@ -261,6 +294,7 @@ class DynamicIslandService : Service() {
             durationMs = 380L,
             onUpdateFrame = { width ->
                 currentPillWidthPx = width
+                checkHitboxAndTriggerNativeIcons(width)
             }
         )
     }
@@ -280,16 +314,10 @@ class DynamicIslandService : Service() {
 
         when (scenario.type) {
             ScenarioType.IDLE -> {
-                // Restore all real native status bar icons
                 SystemIconController.restoreNativeIcons(this)
                 animateIslandDimensions(dpToPx(124), dpToPx(36))
             }
             ScenarioType.MUSIC -> {
-                // Hide native Wi-Fi & Signal icons on the real Android status bar
-                SystemIconController.hideNativeIcons(
-                    this,
-                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE)
-                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_music_note)
                 layoutVisualizer?.visibility = View.VISIBLE
@@ -298,10 +326,6 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(215), dpToPx(36))
             }
             ScenarioType.CALL -> {
-                SystemIconController.hideNativeIcons(
-                    this,
-                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE)
-                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_call)
                 tvTrailingText?.visibility = View.VISIBLE
@@ -312,10 +336,6 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(190), dpToPx(36))
             }
             ScenarioType.TIMER -> {
-                SystemIconController.hideNativeIcons(
-                    this,
-                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE)
-                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_timer)
                 tvTrailingText?.visibility = View.VISIBLE
@@ -324,10 +344,6 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(180), dpToPx(36))
             }
             ScenarioType.CHARGING -> {
-                SystemIconController.hideNativeIcons(
-                    this,
-                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE, SystemIconController.SLOT_BATTERY)
-                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_charging)
                 tvTrailingText?.visibility = View.VISIBLE
@@ -336,10 +352,6 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(210), dpToPx(36))
             }
             ScenarioType.SPLIT -> {
-                SystemIconController.hideNativeIcons(
-                    this,
-                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE, SystemIconController.SLOT_BATTERY)
-                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_music_note)
                 layoutVisualizer?.visibility = View.VISIBLE

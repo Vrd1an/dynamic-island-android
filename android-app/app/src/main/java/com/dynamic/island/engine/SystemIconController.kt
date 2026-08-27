@@ -18,10 +18,10 @@ object SystemIconController {
     private const val TAG = "SystemIconController"
     private const val SETTING_ICON_BLACKLIST = "icon_blacklist"
 
-    // Standard Android SystemUI Icon Slot Identifiers
-    const val SLOT_WIFI = "wifi"
-    const val SLOT_MOBILE = "mobile,phone,phone_signal"
-    const val SLOT_BATTERY = "battery"
+    // Comprehensive Android SystemUI Icon Slot Identifiers across all vendors (Samsung, Xiaomi, Oppo, Pixel, etc.)
+    const val SLOT_WIFI = "wifi,wlan"
+    const val SLOT_MOBILE = "mobile,phone,phone_signal,phone_evdo_signal,cellular,signal,sim,data_connection,network,sub_signal,telephony"
+    const val SLOT_BATTERY = "battery,battery_bar"
     const val SLOT_CLOCK = "clock"
     const val SLOT_VOLUME = "volume"
     const val SLOT_BLUETOOTH = "bluetooth"
