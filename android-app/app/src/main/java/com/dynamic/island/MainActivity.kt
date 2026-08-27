@@ -1,5 +1,7 @@
 package com.dynamic.island
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -7,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
 import android.widget.TextView
@@ -14,6 +17,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationManagerCompat
 import com.dynamic.island.databinding.ActivityMainBinding
+import com.dynamic.island.engine.SystemIconController
 import com.dynamic.island.service.DynamicIslandService
 import com.dynamic.island.service.IslandNotificationListener
 
@@ -60,6 +64,23 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Izin Akses Notifikasi sudah aktif!", Toast.LENGTH_SHORT).show()
             }
         }
+
+        // Copy ADB command to clipboard
+        binding.btnCopyAdbCommand.setOnClickListener {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clip = ClipData.newPlainText("ADB Command", binding.tvAdbCommand.text)
+            clipboard.setPrimaryClip(clip)
+            Toast.makeText(this, "Perintah ADB berhasil disalin ke clipboard!", Toast.LENGTH_SHORT).show()
+        }
+
+        // Emergency Reset Icons
+        binding.btnEmergencyResetIcons.setOnClickListener {
+            if (SystemIconController.emergencyReset(this)) {
+                Toast.makeText(this, "Semua ikon asli HP berhasil dipulihkan normal!", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, "Izin ADB belum aktif untuk memulihkan.", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun updatePermissionStatuses() {
@@ -68,6 +89,7 @@ class MainActivity : AppCompatActivity() {
         } else true
 
         val hasNotif = isNotificationServiceEnabled()
+        val hasSecureSettings = SystemIconController.hasPermission(this)
 
         if (hasOverlay) {
             binding.btnPermissionOverlay.text = getString(R.string.btn_granted)
@@ -83,6 +105,16 @@ class MainActivity : AppCompatActivity() {
         } else {
             binding.btnPermissionNotif.text = getString(R.string.btn_grant_permission)
             binding.btnPermissionNotif.setBackgroundColor(getColor(R.color.ios_blue))
+        }
+
+        if (hasSecureSettings) {
+            binding.tvSecureSettingsStatus.text = "AKTIF (SIAP) ✓"
+            binding.tvSecureSettingsStatus.setTextColor(getColor(R.color.ios_green))
+            binding.layoutAdbGuide.visibility = View.GONE
+        } else {
+            binding.tvSecureSettingsStatus.text = "BUTUH IZIN ADB"
+            binding.tvSecureSettingsStatus.setTextColor(getColor(R.color.ios_orange))
+            binding.layoutAdbGuide.visibility = View.VISIBLE
         }
     }
 

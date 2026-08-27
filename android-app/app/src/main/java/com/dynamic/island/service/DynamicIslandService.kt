@@ -19,25 +19,20 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.dynamic.island.R
-import com.dynamic.island.engine.HitboxCollisionEngine
 import com.dynamic.island.engine.SpringPhysicsAnimator
+import com.dynamic.island.engine.SystemIconController
 import com.dynamic.island.model.IslandScenarioData
 import com.dynamic.island.model.ScenarioType
 import com.dynamic.island.receiver.BatteryReceiver
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class DynamicIslandService : Service() {
 
@@ -51,20 +46,10 @@ class DynamicIslandService : Service() {
     }
 
     private lateinit var windowManager: WindowManager
-    private val collisionEngine = HitboxCollisionEngine()
     private val springAnimator = SpringPhysicsAnimator()
 
-    // Views
-    private var statusBarView: View? = null
+    // Overlay View (Dynamic Island only - zero fake status bar overlays)
     private var islandView: View? = null
-
-    // Status Bar Elements
-    private var tvStatusTime: TextView? = null
-    private var hitboxClock: FrameLayout? = null
-    private var hitboxSignal: FrameLayout? = null
-    private var hitboxWifi: FrameLayout? = null
-    private var hitboxBattery: FrameLayout? = null
-    private var tvBatteryPercent: TextView? = null
 
     // Island Elements
     private var dynamicIslandPill: FrameLayout? = null
@@ -94,14 +79,6 @@ class DynamicIslandService : Service() {
     private var batteryReceiver: BatteryReceiver? = null
     private var vibrator: Vibrator? = null
 
-    // Clock update runnable
-    private val clockRunnable = object : Runnable {
-        override fun run() {
-            updateClock()
-            mainHandler.postDelayed(this, 1000)
-        }
-    }
-
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -112,7 +89,6 @@ class DynamicIslandService : Service() {
 
         setupViews()
         registerReceivers()
-        startClock()
     }
 
     private fun initVibrator() {
@@ -150,7 +126,7 @@ class DynamicIslandService : Service() {
 
         val notification: Notification = NotificationCompat.Builder(this, channelId)
             .setContentTitle("Dynamic Island Pro")
-            .setContentText("Overlay dan Hitbox Collision aktif di atas layar")
+            .setContentText("Dynamic Island aktif mengendalikan status bar native")
             .setSmallIcon(R.drawable.ic_music_note)
             .setOngoing(true)
             .build()
@@ -162,36 +138,7 @@ class DynamicIslandService : Service() {
     private fun setupViews() {
         val inflater = LayoutInflater.from(this)
 
-        // 1. Setup Status Bar Overlay (Full Width Layer)
-        statusBarView = inflater.inflate(R.layout.overlay_status_bar, null)
-        tvStatusTime = statusBarView?.findViewById(R.id.tvStatusTime)
-        hitboxClock = statusBarView?.findViewById(R.id.hitboxClock)
-        hitboxSignal = statusBarView?.findViewById(R.id.hitboxSignal)
-        hitboxWifi = statusBarView?.findViewById(R.id.hitboxWifi)
-        hitboxBattery = statusBarView?.findViewById(R.id.hitboxBattery)
-        tvBatteryPercent = statusBarView?.findViewById(R.id.tvBatteryPercent)
-
-        val statusParams = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            dpToPx(48),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-            else
-                @Suppress("DEPRECATION")
-                WindowManager.LayoutParams.TYPE_PHONE,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                    WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            x = 0
-            y = 0
-        }
-        windowManager.addView(statusBarView, statusParams)
-
-        // 2. Setup Dynamic Island Overlay (Interactive Pill)
+        // Setup Dynamic Island Overlay (Interactive Pill only - clean native overlay)
         islandView = inflater.inflate(R.layout.overlay_dynamic_island, null)
         dynamicIslandPill = islandView?.findViewById(R.id.dynamicIslandPill)
         compactView = islandView?.findViewById(R.id.compactView)
@@ -243,7 +190,6 @@ class DynamicIslandService : Service() {
         pill.setOnClickListener {
             playHapticClick()
             springAnimator.performSqueezePop(pill)
-            // Tap toggles expand or launches app
             if (currentScenario.type != ScenarioType.IDLE) {
                 toggleExpand()
             }
@@ -267,7 +213,17 @@ class DynamicIslandService : Service() {
     private fun toggleExpand() {
         isExpanded = !isExpanded
         if (isExpanded) {
-            // Expand to Card
+            // Expand to Card: Hide native Wi-Fi, Signal, Battery, and Clock at system level!
+            SystemIconController.hideNativeIcons(
+                this,
+                listOf(
+                    SystemIconController.SLOT_WIFI,
+                    SystemIconController.SLOT_MOBILE,
+                    SystemIconController.SLOT_BATTERY,
+                    SystemIconController.SLOT_CLOCK
+                )
+            )
+
             val targetWidth = dpToPx(360)
             val targetHeight = dpToPx(180)
             compactView?.visibility = View.GONE
@@ -277,7 +233,15 @@ class DynamicIslandService : Service() {
 
             animateIslandDimensions(targetWidth, targetHeight)
         } else {
-            // Collapse to Compact
+            // Collapse to Compact: Hide only colliding native Wi-Fi & Signal icons
+            SystemIconController.hideNativeIcons(
+                this,
+                listOf(
+                    SystemIconController.SLOT_WIFI,
+                    SystemIconController.SLOT_MOBILE
+                )
+            )
+
             expandedCardView?.visibility = View.GONE
             compactView?.visibility = View.VISIBLE
 
@@ -297,30 +261,8 @@ class DynamicIslandService : Service() {
             durationMs = 380L,
             onUpdateFrame = { width ->
                 currentPillWidthPx = width
-                // Evaluate collisions on each frame!
-                evaluateHitboxCollisions()
             }
         )
-    }
-
-    private fun evaluateHitboxCollisions() {
-        val pill = dynamicIslandPill ?: return
-        val result = collisionEngine.evaluateCollision(
-            islandView = pill,
-            clockView = hitboxClock,
-            signalView = hitboxSignal,
-            wifiView = hitboxWifi,
-            batteryView = hitboxBattery,
-            cushionPx = dpToPx(6),
-            isSplitActive = currentScenario.type == ScenarioType.SPLIT,
-            splitBubbleWidthPx = dpToPx(42)
-        )
-
-        // Apply smooth fade reactions to colliding status bar icons
-        collisionEngine.applyCollisionAnimations(hitboxClock, result.isClockCollided)
-        collisionEngine.applyCollisionAnimations(hitboxSignal, result.isSignalCollided)
-        collisionEngine.applyCollisionAnimations(hitboxWifi, result.isWifiCollided)
-        collisionEngine.applyCollisionAnimations(hitboxBattery, result.isBatteryCollided)
     }
 
     fun applyScenario(scenario: IslandScenarioData) {
@@ -338,9 +280,16 @@ class DynamicIslandService : Service() {
 
         when (scenario.type) {
             ScenarioType.IDLE -> {
+                // Restore all real native status bar icons
+                SystemIconController.restoreNativeIcons(this)
                 animateIslandDimensions(dpToPx(124), dpToPx(36))
             }
             ScenarioType.MUSIC -> {
+                // Hide native Wi-Fi & Signal icons on the real Android status bar
+                SystemIconController.hideNativeIcons(
+                    this,
+                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE)
+                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_music_note)
                 layoutVisualizer?.visibility = View.VISIBLE
@@ -349,6 +298,10 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(215), dpToPx(36))
             }
             ScenarioType.CALL -> {
+                SystemIconController.hideNativeIcons(
+                    this,
+                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE)
+                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_call)
                 tvTrailingText?.visibility = View.VISIBLE
@@ -359,6 +312,10 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(190), dpToPx(36))
             }
             ScenarioType.TIMER -> {
+                SystemIconController.hideNativeIcons(
+                    this,
+                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE)
+                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_timer)
                 tvTrailingText?.visibility = View.VISIBLE
@@ -367,6 +324,10 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(180), dpToPx(36))
             }
             ScenarioType.CHARGING -> {
+                SystemIconController.hideNativeIcons(
+                    this,
+                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE, SystemIconController.SLOT_BATTERY)
+                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_charging)
                 tvTrailingText?.visibility = View.VISIBLE
@@ -375,6 +336,10 @@ class DynamicIslandService : Service() {
                 animateIslandDimensions(dpToPx(210), dpToPx(36))
             }
             ScenarioType.SPLIT -> {
+                SystemIconController.hideNativeIcons(
+                    this,
+                    listOf(SystemIconController.SLOT_WIFI, SystemIconController.SLOT_MOBILE, SystemIconController.SLOT_BATTERY)
+                )
                 ivLeadingIcon?.visibility = View.VISIBLE
                 ivLeadingIcon?.setImageResource(R.drawable.ic_music_note)
                 layoutVisualizer?.visibility = View.VISIBLE
@@ -387,9 +352,7 @@ class DynamicIslandService : Service() {
     private fun registerReceivers() {
         // Battery Receiver
         batteryReceiver = BatteryReceiver(
-            onBatteryStatusChanged = { percent, isCharging ->
-                tvBatteryPercent?.text = "$percent%"
-            },
+            onBatteryStatusChanged = { _, _ -> },
             onPowerConnected = {
                 applyScenario(IslandScenarioData(ScenarioType.CHARGING))
                 mainHandler.postDelayed({
@@ -471,28 +434,20 @@ class DynamicIslandService : Service() {
         }
     }
 
-    private fun startClock() {
-        mainHandler.post(clockRunnable)
-    }
-
-    private fun updateClock() {
-        val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
-        tvStatusTime?.text = sdf.format(Date())
-    }
-
     private fun dpToPx(dp: Int): Int {
         return (dp * resources.displayMetrics.density).toInt()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        mainHandler.removeCallbacks(clockRunnable)
+        // Always restore real native status bar icons when service stops
+        SystemIconController.restoreNativeIcons(this)
+
         try {
             unregisterReceiver(batteryReceiver)
             unregisterReceiver(commandReceiver)
         } catch (e: Exception) {}
 
-        statusBarView?.let { windowManager.removeView(it) }
         islandView?.let { windowManager.removeView(it) }
     }
 }

@@ -229,6 +229,119 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Native System Icons Control (ADB / Shizuku) Card -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="KONTROL IKON ASLI BAWAAN HP (SYSTEMUI)"
+            android:textColor="@color/text_tertiary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="@color/card_bg"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="@color/card_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Status Kontrol Ikon Sistem:"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSecureSettingsStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BUTUH IZIN ADB"
+                        android:textColor="@color/ios_orange"
+                        android:textStyle="bold"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Izin ini memungkinkan Dynamic Island memerintahkan sistem Android untuk menghilangkan ikon Wi-Fi, sinyal, dan baterai asli bawaan HP Anda saat pulau membesar."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- ADB Command Box -->
+                <LinearLayout
+                    android:id="@+id/layoutAdbGuide"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#121214"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Jalankan perintah ini di laptop (via kabel USB) atau Shizuku:"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:layout_marginBottom="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvAdbCommand"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="adb shell pm grant com.dynamic.island android.permission.WRITE_SECURE_SETTINGS"
+                        android:textColor="@color/ios_green"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:background="#0A0A0C"
+                        android:padding="8dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <Button
+                        android:id="@+id/btnCopyAdbCommand"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Salin Perintah ADB"
+                        android:textSize="11sp"
+                        android:backgroundTint="#2C2C2E"
+                        android:textColor="@color/text_primary" />
+                </LinearLayout>
+
+                <!-- Emergency Reset Button -->
+                <Button
+                    android:id="@+id/btnEmergencyResetIcons"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:text="Pulihkan Semua Ikon Asli HP Sekarang"
+                    android:textSize="12sp"
+                    android:backgroundTint="#1F2937"
+                    android:textColor="@color/text_primary" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Calibration Card -->
         <TextView
             android:layout_width="wrap_content"
