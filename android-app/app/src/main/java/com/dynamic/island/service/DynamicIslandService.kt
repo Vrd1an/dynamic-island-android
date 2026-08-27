@@ -28,6 +28,7 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.dynamic.island.R
 import com.dynamic.island.engine.HitboxCollisionEngine
 import com.dynamic.island.engine.SpringPhysicsAnimator
@@ -402,7 +403,12 @@ class DynamicIslandService : Service() {
             addAction(Intent.ACTION_BATTERY_CHANGED)
             addAction(Intent.ACTION_POWER_CONNECTED)
         }
-        registerReceiver(batteryReceiver, filter)
+        ContextCompat.registerReceiver(
+            this,
+            batteryReceiver,
+            filter,
+            ContextCompat.RECEIVER_EXPORTED
+        )
 
         // Internal Broadcast Receiver for Scenario triggers and Calibration updates
         val cmdFilter = IntentFilter().apply {
@@ -410,7 +416,12 @@ class DynamicIslandService : Service() {
             addAction(ACTION_UPDATE_CALIBRATION)
             addAction(IslandNotificationListener.ACTION_NOTIFICATION_RECEIVED)
         }
-        registerReceiver(commandReceiver, cmdFilter, RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(
+            this,
+            commandReceiver,
+            cmdFilter,
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
     }
 
     private val commandReceiver = object : BroadcastReceiver() {

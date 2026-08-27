@@ -163,7 +163,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_audio_wave"
-                        android:tint="@color/ios_green"
+                        app:tint="@color/ios_green"
                         android:visibility="gone" />
                 </LinearLayout>
 
