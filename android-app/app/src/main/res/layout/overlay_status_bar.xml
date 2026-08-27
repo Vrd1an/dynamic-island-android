@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/statusBarContainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/statusBarRow"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp">
+
+        <!-- Left Hitbox: Clock (Jam) -->
+        <FrameLayout
+            android:id="@+id/hitboxClock"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/tvStatusTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="09:41"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+        </FrameLayout>
+
+        <!-- Flexible Spacer for Dynamic Island -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Right Hitboxes: Cellular, Wi-Fi, Battery -->
+        <LinearLayout
+            android:id="@+id/statusRightGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Hitbox Signal -->
+            <FrameLayout
+                android:id="@+id/hitboxSignal"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="3dp">
+
+                <ImageView
+                    android:id="@+id/ivStatusSignal"
+                    android:layout_width="17dp"
+                    android:layout_height="12dp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/ic_cellular_ios" />
+            </FrameLayout>
+
+            <!-- Hitbox Wi-Fi -->
+            <FrameLayout
+                android:id="@+id/hitboxWifi"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="3dp">
+
+                <ImageView
+                    android:id="@+id/ivStatusWifi"
+                    android:layout_width="16dp"
+                    android:layout_height="13dp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/ic_wifi_ios" />
+            </FrameLayout>
+
+            <!-- Hitbox Battery -->
+            <FrameLayout
+                android:id="@+id/hitboxBattery"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:paddingStart="4dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvBatteryPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="100%"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="4dp" />
+
+                    <ImageView
+                        android:id="@+id/ivStatusBattery"
+                        android:layout_width="24dp"
+                        android:layout_height="12dp"
+                        android:src="@drawable/ic_battery_ios" />
+                </LinearLayout>
+            </FrameLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

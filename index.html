@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Island Individual Hitbox Collision Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- SMARTPHONE SIMULATOR FRAME -->
+    <div class="phone-viewport" id="phoneViewport">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="phone-wallpaper-overlay"></div>
+
+        <!-- UNIFIED STATUS BAR (INDIVIDUAL PRECISE HITBOXES) -->
+        <div class="unified-status-bar" id="statusBar">
+          
+          <!-- Left side: Time Hitbox (Ketebalan pas dengan font jam) -->
+          <div class="status-left">
+            <div class="status-hitbox hitbox-clock" id="hitboxClock" title="Hitbox Jam Sistem">
+              <span class="status-time" id="statusTime">09:41</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Island Centerpiece -->
+          <div class="island-area">
+            <div class="island-wrapper">
+              
+              <!-- MAIN DYNAMIC ISLAND PILL (HITBOX PUSAT) -->
+              <div class="dynamic-island" id="dynamicIsland" title="Dynamic Island Hitbox">
+                
+                <!-- Hardware Cutout Simulation -->
+                <div class="hardware-cutout" id="hardwareCutout">
+                  <div class="sensor-cutout"></div>
+                  <div class="camera-lens"></div>
+                </div>
+
+                <!-- COMPACT LEADING SLOT -->
+                <div class="island-slot slot-leading" id="slotLeading"></div>
+
+                <!-- COMPACT TRAILING SLOT -->
+                <div class="island-slot slot-trailing" id="slotTrailing"></div>
+
+                <!-- EXPANDED VIEW: MUSIC -->
+                <div class="island-expanded-view view-music" id="viewMusic">
+                  <div class="music-expanded-top">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=200&auto=format&fit=crop" class="music-album-art-large" alt="Album Cover">
+                    <div class="music-details">
+                      <div class="music-title">Starboy (feat. Daft Punk)</div>
+                      <div class="music-artist">The Weeknd</div>
+                    </div>
+                    <div class="audio-visualizer">
+                      <div class="bar"></div>
+                      <div class="bar"></div>
+                      <div class="bar"></div>
+                      <div class="bar"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="music-scrubber-area">
+                    <div class="scrubber-track" id="musicScrubber">
+                      <div class="scrubber-progress" id="musicProgress"></div>
+                    </div>
+                    <div class="scrubber-timestamps">
+                      <span id="timeCurrent">1:24</span>
+                      <span id="timeDuration">-2:26</span>
+                    </div>
+                  </div>
+
+                  <div class="music-controls">
+                    <button class="ctrl-btn" id="btnPrev" title="Previous">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                    </button>
+                    <button class="ctrl-btn play-btn" id="btnPlayPause" title="Play/Pause">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="btnNext" title="Next">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- EXPANDED VIEW: CALL -->
+                <div class="island-expanded-view view-call" id="viewCall">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" class="caller-avatar" alt="Caller">
+                  <div class="caller-info">
+                    <div class="caller-name">Sarah Jenkins</div>
+                    <div class="call-status-label" id="callStatusText">00:42 • FaceTime Audio</div>
+                  </div>
+                  <div class="call-action-buttons">
+                    <button class="call-action-btn decline" id="btnDeclineCall" title="Tutup">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1 0-1.41C2.79 9.34 6.78 8 12 8c5.22 0 9.21 1.34 11.71 3.67.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+                    </button>
+                    <button class="call-action-btn accept" id="btnAcceptCall" title="Terima">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.44-5.15-3.75-6.59-6.58l1.97-1.57c.28-.28.37-.67.25-1.02A11.36 11.36 0 0 1 8.5 4.31c0-.55-.45-1-1-1H4.01c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- EXPANDED VIEW: TIMER -->
+                <div class="island-expanded-view view-timer" id="viewTimer">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 159, 10, 0.2); display: flex; align-items: center; justify-content: center; color: var(--orange-accent);">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Timer</div>
+                      <div style="font-size: 22px; font-weight: 800; color: var(--orange-accent); font-variant-numeric: tabular-nums;" id="timerExpandedText">14:58</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 10px;">
+                    <button class="ctrl-btn" id="btnPauseTimer" style="background: rgba(255,255,255,0.15); width: 38px; height: 38px; border-radius: 50%;" title="Pause">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="btnCancelTimer" style="background: rgba(255, 69, 58, 0.25); color: var(--red-accent); width: 38px; height: 38px; border-radius: 50%;" title="Cancel">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- EXPANDED VIEW: FACE ID -->
+                <div class="island-expanded-view view-faceid" id="viewFaceID">
+                  <div class="faceid-scanner-view">
+                    <div class="faceid-brackets">
+                      <svg class="faceid-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M9 9h.01M15 9h.01M9 15c.83 1 2.17 1 3 1s2.17 0 3-1"/>
+                      </svg>
+                    </div>
+                    <div class="faceid-label" id="faceidLabel">Face ID</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- SECONDARY BUBBLE (SPLIT MULTITASKING) -->
+              <div class="island-bubble" id="islandBubble" title="Secondary Activity"></div>
+
+            </div>
+          </div>
+
+          <!-- Right side: PRECISE HITBOXES (Signal, Wi-Fi, Battery) -->
+          <div class="status-right">
+            <!-- 1. Hitbox Sinyal 5G (Paling dekat dengan island) -->
+            <div class="status-hitbox hitbox-signal" id="hitboxSignal" title="Hitbox Sinyal 5G">
+              <svg class="signal-icon" viewBox="0 0 640 512"><path d="M128 448c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V320c0-17.7 14.3-32 32-32h64c17.7 0 32 14.3 32 32v128zm160 0c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32V224c0-17.7 14.3-32 32-32h64c17.7 0 32 14.3 32 32v224zm160 0c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32V128c0-17.7 14.3-32 32-32h64c17.7 0 32 14.3 32 32v320zm160 0c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32V32c0-17.7 14.3-32 32-32h64c17.7 0 32 14.3 32 32v416z"/></svg>
+            </div>
+            
+            <!-- 2. Hitbox Wi-Fi (Tengah) -->
+            <div class="status-hitbox hitbox-wifi" id="hitboxWifi" title="Hitbox Wi-Fi">
+              <svg class="wifi-icon" viewBox="0 0 640 512"><path d="M634.91 154.88C457.74-22.17 182.34-22.3 5.09 154.88c-6.79 6.78-6.79 17.78 0 24.57l61.2 61.2c6.78 6.78 17.78 6.78 24.57 0 137.94-137.94 361.34-137.94 499.28 0 6.78 6.78 17.78 6.78 24.57 0l61.2-61.2c6.78-6.79 6.78-17.79 0-24.57zm-122.4 122.4c-106.63-106.63-279.4-106.63-386.03 0-6.78 6.78-6.78 17.78 0 24.57l61.2 61.2c6.78 6.78 17.78 6.78 24.57 0 67.87-67.87 177.83-67.87 245.7 0 6.78 6.78 17.78 6.78 24.57 0l61.2-61.2c6.78-6.79 6.78-17.79 0-24.57zm-122.4 122.4c-39.29-39.29-103.04-39.29-142.33 0-6.78 6.78-6.78 17.78 0 24.57l61.2 61.2c6.78 6.78 17.78 6.78 24.57 0l61.2-61.2c6.79-6.78 6.79-17.79 0-24.57z"/></svg>
+            </div>
+
+            <!-- 3. Hitbox Baterai (Paling Pojok Kanan) -->
+            <div class="status-hitbox hitbox-battery battery-container" id="hitboxBattery" title="Hitbox Baterai">
+              <span class="battery-text" id="batteryPercentText">85</span>
+              <div class="battery-shell">
+                <div class="battery-level" id="batteryLevelBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOMESCREEN CONTENT -->
+        <div class="homescreen-content">
+          <div class="widget-clock-date">
+            <div class="hs-date" id="hsDate">Wednesday, August 26</div>
+            <div class="hs-clock" id="hsClock">09:41</div>
+          </div>
+
+          <div class="app-grid">
+            <div class="app-icon-item" onclick="triggerScenario('music')">
+              <div class="app-icon-box" style="background: #1ed760; color: #000;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.58 14.42c-.18.3-.56.4-.87.21-2.38-1.46-5.38-1.79-8.91-.98-.34.08-.68-.14-.76-.48-.08-.34.14-.68.48-.76 3.87-.88 7.19-.51 9.85 1.13.31.2.4.58.21.88zm1.22-2.73c-.23.37-.71.49-1.08.26-2.73-1.68-6.88-2.16-10.11-1.18-.42.13-.86-.11-.99-.53s.11-.86.53-.99c3.69-1.12 8.27-.59 11.39 1.35.37.23.49.72.26 1.09zm.11-2.84C14.64 9.02 9.27 8.84 6.16 9.79c-.5.15-1.04-.13-1.19-.63-.15-.5.13-1.04.63-1.19 3.59-1.09 9.52-.88 13.34 1.39.46.27.61.87.34 1.33-.27.46-.87.61-1.33.34z"/></svg>
+              </div>
+              <span class="app-name">Spotify</span>
+            </div>
+
+            <div class="app-icon-item" onclick="triggerScenario('call')">
+              <div class="app-icon-box" style="background: #34c759; color: #fff;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.44-5.15-3.75-6.59-6.58l1.97-1.57c.28-.28.37-.67.25-1.02A11.36 11.36 0 0 1 8.5 4.31c0-.55-.45-1-1-1H4.01c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1z"/></svg>
+              </div>
+              <span class="app-name">Phone</span>
+            </div>
+
+            <div class="app-icon-item" onclick="triggerScenario('timer')">
+              <div class="app-icon-box" style="background: #ff9500; color: #fff;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+              </div>
+              <span class="app-name">Clock</span>
+            </div>
+
+            <div class="app-icon-item" onclick="triggerScenario('faceid')">
+              <div class="app-icon-box" style="background: #007aff; color: #fff;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+              </div>
+              <span class="app-name">Face ID</span>
+            </div>
+          </div>
+
+          <div class="dock-container">
+            <div class="app-icon-item" onclick="triggerScenario('call')">
+              <div class="app-icon-box" style="background: #34c759; color: #fff; width: 48px; height: 48px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.44-5.15-3.75-6.59-6.58l1.97-1.57c.28-.28.37-.67.25-1.02A11.36 11.36 0 0 1 8.5 4.31c0-.55-.45-1-1-1H4.01c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1z"/></svg>
+              </div>
+            </div>
+            <div class="app-icon-item">
+              <div class="app-icon-box" style="background: #5856d6; color: #fff; width: 48px; height: 48px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+            </div>
+            <div class="app-icon-item" onclick="triggerScenario('charging')">
+              <div class="app-icon-box" style="background: #30d158; color: #fff; width: 48px; height: 48px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+              </div>
+            </div>
+            <div class="app-icon-item" onclick="triggerScenario('music')">
+              <div class="app-icon-box" style="background: #fc3c44; color: #fff; width: 48px; height: 48px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-bar"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTROL DASHBOARD & HITBOX INSPECTOR -->
+    <div class="control-dashboard">
+      <div class="dashboard-header">
+        <span class="badge-tag">Exact Hitbox Detection</span>
+        <h1 class="dashboard-title">Dynamic Island Simulator</h1>
+        <p class="dashboard-subtitle">Setiap elemen (Jam, Sinyal, Wi-Fi, Baterai) memiliki hitbox presisi masing-masing. Hanya hitbox yang tersentuh yang akan dihilangkan.</p>
+      </div>
+
+      <!-- INTERACTIVE MANUAL WIDTH SCRUBBER SLIDER -->
+      <div class="slider-control-card">
+        <div class="slider-header">
+          <span>Uji Sentuhan Hitbox Manual:</span>
+          <span class="slider-val-badge" id="sliderValBadge">124px</span>
+        </div>
+        <input type="range" class="custom-range-slider" id="widthSlider" min="124" max="368" value="124" oninput="onManualWidthSlide(this.value)">
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+          <span>124px (Idle)</span>
+          <span>200px (Sinyal/Wifi Touch)</span>
+          <span>225px (Jam Touch)</span>
+          <span>368px (Semua Touch)</span>
+        </div>
+      </div>
+
+      <!-- DEVICE HARDWARE MODE -->
+      <div>
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+          Device Cutout Mode
+        </div>
+        <div class="device-switch-row">
+          <button class="device-tab active" id="tabIPhone" onclick="setDeviceMode('iphone')">iPhone 16 Pro (Pill Cutout)</button>
+          <button class="device-tab" id="tabAndroid" onclick="setDeviceMode('android')">Android S24 (Punch Hole)</button>
+        </div>
+      </div>
+
+      <!-- SCENARIO TRIGGERS -->
+      <div>
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+          Scenario Triggers
+        </div>
+        <div class="scenario-grid">
+          <button class="scenario-btn active" id="btnSceneIdle" onclick="triggerScenario('idle')">
+            <div class="scenario-icon" style="background: rgba(255,255,255,0.1);">⏹️</div>
+            <div>
+              <div>Default (124px)</div>
+              <small style="color: var(--text-muted);">Semua Hitbox Aman</small>
+            </div>
+          </button>
+
+          <button class="scenario-btn" id="btnSceneMusic" onclick="triggerScenario('music')">
+            <div class="scenario-icon" style="background: rgba(30, 215, 96, 0.2); color: #1ed760;">🎵</div>
+            <div>
+              <div>Spotify (215px)</div>
+              <small style="color: var(--text-muted);">Hitbox Sinyal+Wifi kena</small>
+            </div>
+          </button>
+
+          <button class="scenario-btn" id="btnSceneCall" onclick="triggerScenario('call')">
+            <div class="scenario-icon" style="background: rgba(48, 209, 88, 0.2); color: #30d158;">📞</div>
+            <div>
+              <div>Incoming Call (220px)</div>
+              <small style="color: var(--text-muted);">Hitbox Jam+Sinyal+Wifi kena</small>
+            </div>
+          </button>
+
+          <button class="scenario-btn" id="btnSceneTimer" onclick="triggerScenario('timer')">
+            <div class="scenario-icon" style="background: rgba(255, 159, 10, 0.2); color: #ff9f0a;">⏱️</div>
+            <div>
+              <div>Live Timer (195px)</div>
+              <small style="color: var(--text-muted);">Hitbox Sinyal kena</small>
+            </div>
+          </button>
+
+          <button class="scenario-btn" id="btnSceneCharging" onclick="triggerScenario('charging')">
+            <div class="scenario-icon" style="background: rgba(52, 199, 89, 0.2); color: #34c759;">⚡</div>
+            <div>
+              <div>MagSafe Alert (255px)</div>
+              <small style="color: var(--text-muted);">Hitbox Jam+Sinyal+Wifi kena</small>
+            </div>
+          </button>
+
+          <button class="scenario-btn" id="btnSceneFaceID" onclick="triggerScenario('faceid')">
+            <div class="scenario-icon" style="background: rgba(10, 132, 255, 0.2); color: #0a84ff;">🔒</div>
+            <div>
+              <div>Face ID Lock (165px)</div>
+              <small style="color: var(--text-muted);">Kotak vertikal</small>
+            </div>
+          </button>
+
+          <button class="scenario-btn" id="btnSceneSplit" onclick="triggerScenario('split')" style="grid-column: span 2;">
+            <div class="scenario-icon" style="background: rgba(191, 90, 242, 0.2); color: #bf5af2;">🫧</div>
+            <div>
+              <div>Multitasking Split Bubble (160px + Bubble)</div>
+              <small style="color: var(--text-muted);">Bubble menyentuh hitbox sinyal</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- HITBOX COLLISION REAL-TIME INSPECTOR -->
+      <div>
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          Status Hitbox Tiap Elemen (Real-Time)
+        </div>
+        <div class="inspector-card">
+          <div class="inspector-row">
+            <span class="inspector-label">Lebar Dynamic Island:</span>
+            <span class="inspector-val" id="valIslandWidth">124px (IDLE)</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-label">🕒 Hitbox Jam Sistem:</span>
+            <span class="inspector-val" id="statusClockVal">AMAN (Tampil)</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-label">📶 Hitbox Sinyal 5G:</span>
+            <span class="inspector-val" id="statusSignalVal">AMAN (Tampil)</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-label">🛜 Hitbox Wi-Fi:</span>
+            <span class="inspector-val" id="statusWifiVal">AMAN (Tampil)</span>
+          </div>
+          <div class="inspector-row">
+            <span class="inspector-label">🔋 Hitbox Baterai:</span>
+            <span class="inspector-val" id="statusBatteryVal">AMAN (Tampil)</span>
+          </div>
+
+          <div class="toggle-row" style="margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <span style="font-size: 13px; font-weight: 600; color: #00f0ff;">🎯 Tampilkan Garis Hitbox (Debugger)</span>
+            <label class="switch">
+              <input type="checkbox" id="checkHitboxDebug" onchange="toggleHitboxDebug(this.checked)">
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <span style="font-size: 13px; font-weight: 600;">Efek Suara Haptic (Web Audio)</span>
+            <label class="switch">
+              <input type="checkbox" id="checkSound" checked>
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

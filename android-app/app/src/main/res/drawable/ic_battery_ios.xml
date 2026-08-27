@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="13dp"
+    android:viewportWidth="26"
+    android:viewportHeight="13">
+    <!-- Battery Outer Shell -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:pathData="M3,1.5 h18 a2.5,2.5 0 0,1 2.5,2.5 v5 a2.5,2.5 0 0,1 -2.5,2.5 h-18 a2.5,2.5 0 0,1 -2.5,-2.5 v-5 a2.5,2.5 0 0,1 2.5,-2.5 z" />
+    <!-- Battery Nipple -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M24.5,4.5 h0.5 a1,1 0 0,1 1,1 v2 a1,1 0 0,1 -1,1 h-0.5 z" />
+</vector>

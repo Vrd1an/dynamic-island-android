@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="12dp"
+    android:viewportWidth="18"
+    android:viewportHeight="12">
+    <!-- 4 Bars Cellular Indicator iOS style -->
+    <rect android:fillColor="#FFFFFF" android:x="1" android:y="9" android:width="2.5" android:height="3" android:rx="0.8" />
+    <rect android:fillColor="#FFFFFF" android:x="5.5" android:y="6" android:width="2.5" android:height="6" android:rx="0.8" />
+    <rect android:fillColor="#FFFFFF" android:x="10" android:y="3" android:width="2.5" android:height="9" android:rx="0.8" />
+    <rect android:fillColor="#FFFFFF" android:x="14.5" android:y="0" android:width="2.5" android:height="12" android:rx="0.8" />
+</vector>

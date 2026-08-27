@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/islandRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top|center_horizontal">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Main Dynamic Island Capsule -->
+        <FrameLayout
+            android:id="@+id/dynamicIslandPill"
+            android:layout_width="124dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_dynamic_island"
+            android:clickable="true"
+            android:focusable="true">
+
+            <!-- Compact View (Normal / Pill State) -->
+            <LinearLayout
+                android:id="@+id/compactView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="10dp"
+                android:visibility="visible">
+
+                <!-- Leading Icon/Slot (Left) -->
+                <FrameLayout
+                    android:id="@+id/slotLeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/ivLeadingIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_music_note"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <!-- Center Cutout Space -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- Trailing Icon/Slot (Right) -->
+                <FrameLayout
+                    android:id="@+id/slotTrailing"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center">
+
+                    <!-- Visualizer Bars (Compact Music) -->
+                    <LinearLayout
+                        android:id="@+id/layoutVisualizer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="14dp"
+                        android:layout_gravity="center"
+                        android:orientation="horizontal"
+                        android:gravity="bottom"
+                        android:visibility="gone">
+
+                        <View
+                            android:id="@+id/bar1"
+                            android:layout_width="2.5dp"
+                            android:layout_height="12dp"
+                            android:background="@color/ios_green"
+                            android:layout_marginEnd="2dp" />
+                        <View
+                            android:id="@+id/bar2"
+                            android:layout_width="2.5dp"
+                            android:layout_height="8dp"
+                            android:background="@color/ios_green"
+                            android:layout_marginEnd="2dp" />
+                        <View
+                            android:id="@+id/bar3"
+                            android:layout_width="2.5dp"
+                            android:layout_height="14dp"
+                            android:background="@color/ios_green"
+                            android:layout_marginEnd="2dp" />
+                        <View
+                            android:id="@+id/bar4"
+                            android:layout_width="2.5dp"
+                            android:layout_height="6dp"
+                            android:background="@color/ios_green" />
+                    </LinearLayout>
+
+                    <!-- Compact Text (e.g. Timer/Battery) -->
+                    <TextView
+                        android:id="@+id/tvTrailingText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textColor="@color/ios_orange"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Expanded Card View (Long-Press / Notification Popup) -->
+            <LinearLayout
+                android:id="@+id/expandedCardView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <!-- Header Row: App Icon / Sender & Title -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <ImageView
+                        android:id="@+id/ivExpandedAvatar"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_dynamic_island"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_music_note"
+                        android:layout_marginEnd="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvExpandedTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Starboy"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvExpandedSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="The Weeknd • Daft Punk"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivExpandedTrailingIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_audio_wave"
+                        android:tint="@color/ios_green"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Media Progress Bar -->
+                <SeekBar
+                    android:id="@+id/seekExpandedMedia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:progress="45"
+                    android:thumbTint="@color/text_primary"
+                    android:progressTint="@color/text_primary"
+                    android:progressBackgroundTint="@color/card_border" />
+
+                <!-- Media Controls -->
+                <LinearLayout
+                    android:id="@+id/layoutExpandedMediaControls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="8dp">
+
+                    <ImageView
+                        android:id="@+id/btnPrev"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_skip_prev"
+                        android:layout_marginEnd="24dp" />
+
+                    <ImageView
+                        android:id="@+id/btnPlayPause"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:src="@drawable/ic_pause" />
+
+                    <ImageView
+                        android:id="@+id/btnNext"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_skip_next"
+                        android:layout_marginStart="24dp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- Secondary Split Bubble (For Dual Activities, iOS Style) -->
+        <FrameLayout
+            android:id="@+id/islandSecondaryBubble"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_dynamic_island"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivSecondaryBubbleIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_timer" />
+        </FrameLayout>
+
+    </LinearLayout>
+</FrameLayout>

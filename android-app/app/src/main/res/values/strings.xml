@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dynamic Island Pro</string>
+    <string name="notification_service_label">Dynamic Island Notification Listener</string>
+    
+    <!-- Setup & Permissions -->
+    <string name="permission_overlay_title">Izin Tampil di Atas Aplikasi</string>
+    <string name="permission_overlay_desc">Wajib diaktifkan agar Dynamic Island bisa melayang di atas semua aplikasi.</string>
+    <string name="permission_notif_title">Izin Akses Notifikasi</string>
+    <string name="permission_notif_desc">Diperlukan agar Island dapat mendeteksi pesan WhatsApp, Telegram, Spotify, dll.</string>
+    <string name="btn_grant_permission">Aktifkan Izin</string>
+    <string name="btn_granted">Sudah Aktif ✓</string>
+    
+    <!-- Controls & Calibration -->
+    <string name="title_calibration">Kalibrasi Posisi Kamera</string>
+    <string name="label_offset_y">Posisi Vertikal (Y):</string>
+    <string name="label_width">Lebar Idle:</string>
+    <string name="label_height">Tinggi Island:</string>
+    <string name="title_test_scenarios">Uji Coba Skenario (Live Test)</string>
+    <string name="btn_test_music">Musik Berjalan</string>
+    <string name="btn_test_call">Panggilan Masuk</string>
+    <string name="btn_test_timer">Timer Aktif</string>
+    <string name="btn_test_charging">Baterai Dicas</string>
+    <string name="btn_test_reset">Reset ke Idle</string>
+</resources>
